@@ -1,4 +1,4 @@
-# Aditya Bhadauriya - Portfolio Website
+# Aditya Bhadauriya's - Portfolio Website
 
 A modern, responsive portfolio website showcasing professional experience, technical skills, and projects as a DevOps and Backend Engineer.
 
