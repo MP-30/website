@@ -1249,10 +1249,6 @@ p {
     content: '-';
 }
 
-.project-features li:nth-child(n + 4) {
-    display: none;
-}
-
 .project-architecture {
     color: var(--text-secondary);
     line-height: 1.6;
