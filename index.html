@@ -15,7 +15,7 @@
     <title>Aditya Bhadauriya | Python AI & Backend Engineer</title>
     <meta name="description" content="Aditya Bhadauriya builds Python backends and document AI systems, from retrieval and evaluation to reliable AWS deployments.">
     <link rel="icon" type="image/png" href="icon.png">
-    <link rel="stylesheet" href="styles.css?v=20261211-1">
+    <link rel="stylesheet" href="styles.css?v=20261212-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 </head>
@@ -436,11 +436,11 @@
                         <div class="project-visual">
                             <div class="project-visual-heading">
                                 <span>Architecture snapshot</span>
-                                <span class="visual-caption">Linux · RAG · LLM</span>
+                                <span class="visual-caption">Docker · pgvector · Prometheus</span>
                             </div>
                             <svg class="architecture-diagram" viewBox="0 0 500 200" role="img" aria-labelledby="linux-debug-architecture-title linux-debug-architecture-description">
                                 <title id="linux-debug-architecture-title">AI-Assisted Linux Debugging architecture</title>
-                                <desc id="linux-debug-architecture-description">Linux system diagnostics are collected by the FastAPI service into a health snapshot. ChromaDB retrieves relevant runbooks, and the runbooks plus snapshot are sent to LM Studio for troubleshooting analysis. The API returns summaries and debug guidance; Camber Cloud is an optional fallback if the local model fails.</desc>
+                                <desc id="linux-debug-architecture-description">A Linux host exporter sends CPU and memory metrics to Prometheus, while FastAPI collects system and journal diagnostics. Docker Compose runs the app and PostgreSQL pgvector runbook index. The FastAPI service combines retrieved runbooks with its health snapshot and sends context to LM Studio for local diagnosis. Camber Cloud is an optional fallback if the local model fails.</desc>
                                 <defs>
                                     <marker id="linux-debug-arrowhead" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
                                         <path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"></path>
@@ -448,8 +448,9 @@
                                 </defs>
                                 <g class="linux-debug-connectors" aria-hidden="true">
                                     <path d="M112 43 H128 M232 43 H248 M352 43 H368"></path>
-                                    <path d="M182 65 V126"></path>
+                                    <path d="M62 65 V103 H182 V126"></path>
                                     <path d="M430 65 V126"></path>
+                                    <path d="M302 65 V126"></path>
                                     <path d="M390 65 C360 96 300 108 240 137"></path>
                                 </g>
                                 <g class="architecture-node">
@@ -458,12 +459,14 @@
                                     <rect x="132" y="22" width="100" height="42" rx="9"></rect>
                                     <text x="182" y="48" text-anchor="middle">FastAPI</text>
                                     <rect x="252" y="22" width="100" height="42" rx="9"></rect>
-                                    <text x="302" y="48" text-anchor="middle">ChromaDB</text>
+                                    <text x="302" y="48" text-anchor="middle">pgvector</text>
                                     <rect x="372" y="22" width="116" height="42" rx="9"></rect>
                                     <text x="430" y="48" text-anchor="middle">LM Studio</text>
 
                                     <rect x="132" y="137" width="108" height="42" rx="9"></rect>
-                                    <text x="186" y="163" text-anchor="middle">API · User</text>
+                                    <text x="186" y="163" text-anchor="middle">Docker Compose</text>
+                                    <rect x="252" y="137" width="116" height="42" rx="9"></rect>
+                                    <text x="310" y="163" text-anchor="middle">Prometheus</text>
                                     <rect x="372" y="137" width="116" height="42" rx="9"></rect>
                                     <text x="430" y="163" text-anchor="middle">Camber · Fallback</text>
                                 </g>
@@ -471,39 +474,46 @@
                         </div>
                     </div>
                     <p class="project-description">
-                            A Linux debugging assistant that collects system diagnostics and combines them with retrieved runbooks to generate local-LLM troubleshooting guidance.
+                            A local AIOps assistant that collects Linux host diagnostics, retrieves runbooks with PostgreSQL pgvector, and uses LM Studio to generate troubleshooting guidance.
                     </p>
                     <div class="project-meta">
                         <a href="https://github.com/MP-30/AI-assisted-Linux-debugging" target="_blank" rel="noopener noreferrer" class="meta-item">
                             <i class="fab fa-github"></i>
                             <span>Repo</span>
                         </a>
-                        <a href="https://github.com/MP-30/AI-assisted-Linux-debugging#readme" target="_blank" rel="noopener noreferrer" class="meta-item">
+                        <a href="https://github.com/MP-30/AI-assisted-Linux-debugging/blob/main/design.md" target="_blank" rel="noopener noreferrer" class="meta-item">
                             <i class="fas fa-file-alt"></i>
-                            <span>Docs</span>
+                            <span>Design</span>
+                        </a>
+                        <a href="https://github.com/MP-30/AI-assisted-Linux-debugging/blob/main/README.md#prometheus-exporter" target="_blank" rel="noopener noreferrer" class="meta-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Prometheus</span>
                         </a>
                     </div>
                     <div class="project-tech">
                         <span class="tech">Python 3.12+</span>
                         <span class="tech">FastAPI</span>
-                        <span class="tech">ChromaDB</span>
+                        <span class="tech">PostgreSQL pgvector</span>
                         <span class="tech">LM Studio</span>
                         <span class="tech">Prometheus</span>
+                        <span class="tech">Docker Compose</span>
                     </div>
                     <div class="project-section">
                         <h4><i class="fas fa-tasks"></i> Key Features</h4>
                         <ul class="project-features">
                             <li><i class="fas fa-check"></i> Collects Linux metrics, Docker stats, logs, processes, and network diagnostics</li>
-                            <li><i class="fas fa-check"></i> Retrieves relevant troubleshooting runbooks with ChromaDB</li>
-                            <li><i class="fas fa-check"></i> Sends structured context to a local LLM and parses remediation guidance</li>
+                            <li><i class="fas fa-check"></i> Retrieves relevant troubleshooting runbooks from PostgreSQL pgvector; LM Studio provides local, API-key-free diagnosis</li>
+                            <li><i class="fas fa-check"></i> Exposes host CPU and memory gauges every 15 seconds, with Prometheus data persisted across container recreation</li>
+                            <li><i class="fas fa-check"></i> Uses Docker Compose for the app and database, plus optional Camber Cloud fallback when local diagnosis fails</li>
                         </ul>
                     </div>
                     <details class="project-section project-details">
                         <summary><i class="fas fa-building"></i> Architecture & implementation</summary>
                         <p class="project-architecture">
                             System collectors build a single health snapshot and classify recent journal errors.
-                            ChromaDB retrieves the closest troubleshooting runbooks, then LM Studio combines
-                            those runbooks with the snapshot to generate root-cause analysis and fix commands.
+                            Docker Compose runs FastAPI and PostgreSQL pgvector, where Markdown runbooks are indexed and retrieved.
+                            LM Studio combines the retrieved runbooks with the host snapshot to generate root-cause analysis and remediation checks.
+                            A host Prometheus exporter publishes CPU and memory gauges, and Prometheus stores the 15-second metric history.
                         </p>
                     </details>
                     <div class="project-links">
